@@ -1,6 +1,6 @@
 import typer
 from datetime import datetime
-from notes.storage import add_note, get_notes, delete_note, search_notes
+from notes.storage import add_note, get_notes, delete_note, search_notes, edit_note
 
 app = typer.Typer(help="A simple CLI note-taking app.")
 
@@ -27,6 +27,19 @@ def list():
     for note in notes:
         date = datetime.fromisoformat(note["created_at"]).strftime("%Y-%m-%d %H:%M")
         typer.echo(f"[{note['id']}] {note['content']}  ({date})")
+
+
+@app.command()
+def edit(
+    note_id: int = typer.Argument(..., help="ID of the note to edit"),
+    content: str = typer.Argument(..., help="New content for the note"),
+):
+    """Edit an existing note by ID."""
+    if edit_note(note_id, content):
+        typer.echo(f"Note #{note_id} updated.")
+    else:
+        typer.echo(f"No note found with ID {note_id}.", err=True)
+        raise typer.Exit(code=1)
 
 
 @app.command()

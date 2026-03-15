@@ -33,6 +33,16 @@ def get_notes() -> list[dict]:
     return _load()
 
 
+def edit_note(note_id: int, new_content: str) -> bool:
+    notes = _load()
+    for note in notes:
+        if note["id"] == note_id:
+            note["content"] = new_content
+            _save(notes)
+            return True
+    return False
+
+
 def search_notes(query: str) -> list[dict]:
     notes = _load()
     q = query.lower()
