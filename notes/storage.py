@@ -27,3 +27,7 @@ def add_note(content: str) -> dict:
     notes.append(note)
     _save(notes)
     return note
+
+
+def get_notes() -> list[dict]:
+    return _load()
