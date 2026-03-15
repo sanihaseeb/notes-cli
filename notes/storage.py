@@ -33,6 +33,12 @@ def get_notes() -> list[dict]:
     return _load()
 
 
+def search_notes(query: str) -> list[dict]:
+    notes = _load()
+    q = query.lower()
+    return [n for n in notes if q in n["content"].lower()]
+
+
 def delete_note(note_id: int) -> bool:
     notes = _load()
     filtered = [n for n in notes if n["id"] != note_id]

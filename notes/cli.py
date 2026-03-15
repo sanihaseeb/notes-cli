@@ -1,6 +1,6 @@
 import typer
 from datetime import datetime
-from notes.storage import add_note, get_notes, delete_note
+from notes.storage import add_note, get_notes, delete_note, search_notes
 
 app = typer.Typer(help="A simple CLI note-taking app.")
 
@@ -25,6 +25,18 @@ def list():
         typer.echo("No notes yet. Use 'notes add' to create one.")
         return
     for note in notes:
+        date = datetime.fromisoformat(note["created_at"]).strftime("%Y-%m-%d %H:%M")
+        typer.echo(f"[{note['id']}] {note['content']}  ({date})")
+
+
+@app.command()
+def search(query: str = typer.Argument(..., help="Keyword to search for")):
+    """Search notes by keyword."""
+    results = search_notes(query)
+    if not results:
+        typer.echo(f"No notes matching '{query}'.")
+        return
+    for note in results:
         date = datetime.fromisoformat(note["created_at"]).strftime("%Y-%m-%d %H:%M")
         typer.echo(f"[{note['id']}] {note['content']}  ({date})")
 
