@@ -31,3 +31,12 @@ def add_note(content: str) -> dict:
 
 def get_notes() -> list[dict]:
     return _load()
+
+
+def delete_note(note_id: int) -> bool:
+    notes = _load()
+    filtered = [n for n in notes if n["id"] != note_id]
+    if len(filtered) == len(notes):
+        return False
+    _save(filtered)
+    return True
