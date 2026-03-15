@@ -1,0 +1,29 @@
+import json
+from pathlib import Path
+from datetime import datetime
+
+NOTES_DIR = Path.home() / ".notes-cli"
+NOTES_FILE = NOTES_DIR / "notes.json"
+
+
+def _load() -> list[dict]:
+    if not NOTES_FILE.exists():
+        return []
+    return json.loads(NOTES_FILE.read_text())
+
+
+def _save(notes: list[dict]) -> None:
+    NOTES_DIR.mkdir(exist_ok=True)
+    NOTES_FILE.write_text(json.dumps(notes, indent=2))
+
+
+def add_note(content: str) -> dict:
+    notes = _load()
+    note = {
+        "id": len(notes) + 1,
+        "content": content,
+        "created_at": datetime.now().isoformat(),
+    }
+    notes.append(note)
+    _save(notes)
+    return note
